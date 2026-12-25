@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Stopgap: sends /lijillion/ to the game at /mattillion/ until the game's repo is renamed, then the game itself is served here.
+         It checks that the game is there first, because /mattillion/ sends people back here once it has moved. -->
+    <script>
+      fetch("/mattillion/asset-manifest.json", { method: "HEAD", cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw 0;
+          location.replace("/mattillion/" + location.search + location.hash);
+        })
+        .catch(function () {
+          document.getElementById("msg").textContent = "Lijillion is moving in. One moment…";
+          setTimeout(function () { location.reload(); }, 15000);
+        });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lijillion</title>
+    <style>body { background: #07060f; color: #fff; font: 18px system-ui, sans-serif; display: grid; place-items: center; min-height: 90vh; }</style>
+  </head>
+  <body>
+    <p id="msg">Loading Lijillion…</p>
+  </body>
+</html>
