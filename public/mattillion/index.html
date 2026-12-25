@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Lijillion moved from /mattillion/ to /lijillion/. Saves live on jtrpan.ca, so they carry over. -->
+    <script>
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          rs.forEach(function (r) {
+            if (new URL(r.scope).pathname === "/mattillion/") r.unregister();
+          });
+        });
+      location.replace("/lijillion/" + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/lijillion/" /></noscript>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lijillion</title>
+  </head>
+  <body>
+    <a href="/lijillion/">Lijillion has moved here</a>
+  </body>
+</html>
